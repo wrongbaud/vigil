@@ -301,7 +301,7 @@ class SigrokCapture:
         tms: str,
         tdi: Optional[str] = None,
         tdo: Optional[str] = None,
-        samplerate: str = "10MHz",
+        samplerate: str = "8MHz",
         duration: Optional[str] = None,
         samples: Optional[int] = None,
         output_csv: str = "jtag.csv",
@@ -310,19 +310,19 @@ class SigrokCapture:
         Basic JTAG capture helper.
         Sigrok has limited JTAG analyzers, but this creates a structured capture.
         """
-        channels = {"TCK": tck, "TMS": tms}
+        channels = {tck:"TCK", tms: "TMS"}
         if tdi:
-            channels["TDI"] = tdi
+            channels[tdi] = "TDI"
         if tdo:
-            channels["TDO"] = tdo
+            channels[tdo] = "TDO"
 
         # Sigrok does NOT ship with a universal JTAG analyzer.
         # However, "jtag" exists in some builds → we prepare a generic config.
-        analyzer_options = {"tck": tck, "tms": tms}
+        analyzer_options = {"tck": "TCK", "tms": "TMS"}
         if tdi:
-            analyzer_options["tdi"] = tdi
+            analyzer_options["tdi"] = "TDI"
         if tdo:
-            analyzer_options["tdo"] = tdo
+            analyzer_options["tdo"] = "TDO"
 
         analyzers = [
             {"name": "jtag", "options": analyzer_options}

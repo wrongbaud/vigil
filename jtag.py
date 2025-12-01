@@ -6,8 +6,17 @@ cap = SigrokCapture.for_jtag(
     tms="D1",
     tdi="D2",
     tdo="D3",
-    duration="5s",
+    duration="1s",
 )
+
+print("Starting capture...")
 cap.start()
-cap.wait()
+print("Command:", cap.last_command())
+ret = cap.wait()
+stdout, stderr = cap.get_stdout_stderr()
+
+print("Capture finished with code:", ret)
+print("STDOUT:", stdout)
+print("STDERR:", stderr)
+print("CSV written to:", cap.output_csv)
 
